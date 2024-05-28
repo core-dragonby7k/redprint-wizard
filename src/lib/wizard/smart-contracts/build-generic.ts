@@ -5,6 +5,7 @@ import type { GovernorOptions} from './governor';
 import { buildGovernor } from './governor';
 
 export interface KindedOptions {
+  Safe:  { kind: 'Safe' }  & CustomOptions;
   Governor: { kind: 'Governor' } & GovernorOptions;
   Custom:  { kind: 'Custom' }  & CustomOptions;
 }
@@ -13,6 +14,10 @@ export type GenericOptions = KindedOptions[keyof KindedOptions];
 
 export function buildContractGeneric(opts: GenericOptions) {
   switch (opts.kind) {
+
+    //todo buildSafe
+    case 'Safe':
+      return buildCustom(opts);
 
     case 'Governor':
       return buildGovernor(opts);

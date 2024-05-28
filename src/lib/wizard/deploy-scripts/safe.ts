@@ -1,10 +1,10 @@
 
 import type { CommonOptions} from './common-options';
 
-import type { DeployScriptContract} from './contract';
+import type { DeployContract} from './contract';
 import { withCommonDefaults, defaults as commonDefaults } from "./common-options";
 
-import { DeployScriptBuilder } from "./contract";
+import { DeployBuilder } from "./contract";
 
 import { setInfo } from "./set-info";
 
@@ -23,10 +23,10 @@ export interface DeploySafeOptions extends CommonOptions {
     // settings?: boolean;
   }
 
-export function buildDeploySafe(opts: DeploySafeOptions): DeployScriptContract {
+export function buildDeploySafe(opts: DeploySafeOptions): DeployContract {
     const allOpts = withDeloyDefaults(opts);
   
-    const c = new DeployScriptBuilder(allOpts.name);
+    const c = new DeployBuilder(allOpts.name);
   
     // validateDecimals(allOpts.decimals);
   
@@ -62,7 +62,7 @@ export function buildDeploySafe(opts: DeploySafeOptions): DeployScriptContract {
     };
   }
 
-  function addBase(c: DeployScriptBuilder, { name }: DeploySafeOptions) {
+  function addBase(c: DeployBuilder, { name }: DeploySafeOptions) {
     const DeployScript = {
       name: 'DeployScript',
       path: '@redprint-core/deployer/DeployScript.sol',
