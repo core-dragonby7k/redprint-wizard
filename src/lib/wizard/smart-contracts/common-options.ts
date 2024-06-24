@@ -3,6 +3,7 @@ import type { Info } from "./set-info";
 import { defaults as infoDefaults } from "./set-info";
 import type { Upgradeable } from "./set-upgradeable";
 
+
 export const defaults: Required<CommonOptions> = {
   access: false,
   upgradeable: false,
