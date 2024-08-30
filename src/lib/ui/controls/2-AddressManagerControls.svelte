@@ -1,7 +1,6 @@
 <script lang="ts">
     import Background from '$lib/ui/background/Background.svelte';
   
-    import HelpTooltip from '$lib/ui/controls/HelpTooltip.svelte';
     import InfoSection from '$lib/ui/controls/InfoSection.svelte';
   
     import type { KindedAddressManagerOptions } from '$lib/wizard/shared';
@@ -17,12 +16,10 @@
       ...contractDefaults,
       ...deployDefaults,
 
-      //  to do :
       contractInfo: {  securityContact: 'Consult full code at https://github.com/ethereum-optimism/optimism/blob/v1.9.0/packages/contracts-bedrock/src/legacy/AddressManager.sol', license: 'MIT'  },
       deployInfo: {  securityContact: 'Consult full internal deploy script at https://github.com/Ratimon/redprint-forge', license: 'MIT'  },
     };
   
-    
   </script>
     
   <section class="controls-section">

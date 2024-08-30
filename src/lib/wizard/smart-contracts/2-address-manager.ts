@@ -1,8 +1,8 @@
 import type { Contract, BaseFunction} from './contract';
 import {  ContractBuilder } from './contract';
 
-import { withCommonDefaults, defaults as commonDefaults } from "../shared/1-shared-safe-option";
-import type { SharedAddressManagerOptions } from '../shared/2-shared-address-manager-option';
+import { withCommonDefaults, defaults as commonDefaults } from "../shared/2-option-address-manager";
+import type { SharedAddressManagerOptions } from '../shared/2-option-address-manager';
 
 import { printContract } from "./print";
 import { setInfo  } from "./set-info";
@@ -55,31 +55,29 @@ export function buildAddressManager(opts: SharedAddressManagerOptions): Contract
 }
 
 const functions = defineFunctions({
-    setAddress: {
-        kind: 'external' as const,
-        args: [
-            { name: '_name', type: 'string memory' },
-            { name: '_address', type: 'with' },
-          ],
-    },
-  
-    getAddress: {
+  setAddress: {
       kind: 'external' as const,
+      args: [
+          { name: '_name', type: 'string memory' },
+          { name: '_address', type: 'with' },
+        ],
+  },
+
+  getAddress: {
+    kind: 'external' as const,
+    args: [
+      { name: '_name', type: 'string memory' },
+    ],
+    returns: ['address'],
+    mutability: 'view',
+  },
+
+  _getNameHash: {
+      kind: 'internal' as const,
       args: [
         { name: '_name', type: 'string memory' },
       ],
-      returns: ['address'],
-      mutability: 'view',
+      returns: ['bytes32'],
+      mutability: 'pure',
     },
-
-    _getNameHash: {
-        kind: 'internal' as const,
-        args: [
-          { name: '_name', type: 'string memory' },
-        ],
-        returns: ['bytes32'],
-        mutability: 'pure',
-      },
-
-
   });

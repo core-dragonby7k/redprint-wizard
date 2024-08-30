@@ -1,8 +1,8 @@
 import type { DeployContract, BaseFunction} from './contract';
 import { DeployBuilder } from "./contract";
 
-import type { SharedAddressManagerOptions } from '../shared/2-shared-address-manager-option';
-import { withCommonDefaults, defaults } from "../shared/2-shared-address-manager-option";
+import type { SharedAddressManagerOptions } from '../shared/2-option-address-manager';
+import { withCommonDefaults, defaults } from "../shared/2-option-address-manager";
 
 import { printDeployContract } from "./print";
 import { setInfo } from "./set-info";
