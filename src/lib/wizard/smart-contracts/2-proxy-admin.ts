@@ -1,4 +1,4 @@
-import type { Contract, BaseFunction} from './contract';
+import type { Contract} from './contract';
 import {  ContractBuilder } from './contract';
 
 import { withCommonDefaults, defaults as commonDefaults } from "../shared/2-option-proxy-admin";
@@ -180,96 +180,96 @@ export function buildProxyAdmin(opts: SharedProxyAdminOptions): Contract {
 }
 
 const functions = defineFunctions({
-    setProxyType: {
-        kind: 'external' as const,
-        args: [
-            { name: '_address', type: 'address' },
-            { name: '_type', type: 'ProxyType' },
-          ],
-    },
-
-    setImplementationName: {
+  setProxyType: {
       kind: 'external' as const,
       args: [
-        { name: '_address', type: 'address' },
-        { name: '_name', type: 'string memory' },
+          { name: '_address', type: 'address' },
+          { name: '_type', type: 'ProxyType' },
         ],
-    },
+  },
 
-    setAddressManager: {
-      kind: 'external' as const,
-      args: [
-        { name: '_address', type: 'AddressManager' },
-        ],
-    },
-
-    setAddress: {
-      kind: 'external' as const,
-      args: [
-        { name: '_name', type: 'string memory' },
-        { name: '_address', type: 'address' },
+  setImplementationName: {
+    kind: 'external' as const,
+    args: [
+      { name: '_address', type: 'address' },
+      { name: '_name', type: 'string memory' },
       ],
-    },
+  },
 
-    setUpgrading: {
-      kind: 'external' as const,
-      args: [
-        { name: '_upgrading', type: 'bool' },
+  setAddressManager: {
+    kind: 'external' as const,
+    args: [
+      { name: '_address', type: 'AddressManager' },
       ],
-    },
-  
-    isUpgrading: {
-      kind: 'external' as const,
-      args: [
-      ],
-      returns: ['bool'],
-      mutability: 'view',
-    },
+  },
 
-    getProxyImplementation: {
-      kind: 'external' as const,
-      args: [
-        { name: '_proxy', type: 'address' },
-      ],
-      returns: ['address'],
-      mutability: 'view',
-    },
+  setAddress: {
+    kind: 'external' as const,
+    args: [
+      { name: '_name', type: 'string memory' },
+      { name: '_address', type: 'address' },
+    ],
+  },
 
-    getProxyAdmin: {
-      kind: 'external' as const,
-      args: [
-        { name: '_proxy', type: 'address payable' },
-      ],
-      returns: ['address'],
-      mutability: 'view',
-    },
+  setUpgrading: {
+    kind: 'external' as const,
+    args: [
+      { name: '_upgrading', type: 'bool' },
+    ],
+  },
 
-    changeProxyAdmin: {
-      kind: 'external' as const,
-      args: [
-        { name: '_proxy', type: 'address payable' },
-        { name: '_newAdmin', type: 'address' },
-      ],
-      returns: [],
-    },
+  isUpgrading: {
+    kind: 'external' as const,
+    args: [
+    ],
+    returns: ['bool'],
+    mutability: 'view',
+  },
 
-    upgrade: {
-      kind: 'public' as const,
-      args: [
-        { name: '_proxy', type: 'address payable' },
-        { name: '_implementation', type: 'address' },
-      ],
-      returns: [],
-    },
+  getProxyImplementation: {
+    kind: 'external' as const,
+    args: [
+      { name: '_proxy', type: 'address' },
+    ],
+    returns: ['address'],
+    mutability: 'view',
+  },
 
-    upgradeAndCall: {
-      kind: 'external payable' as const,
-      args: [
-        { name: '_proxy', type: 'address payable' },
-        { name: '_implementation', type: 'address' },
-        { name: '_data', type: 'bytes memory' },
-      ],
-      returns: [],
-    },
+  getProxyAdmin: {
+    kind: 'external' as const,
+    args: [
+      { name: '_proxy', type: 'address payable' },
+    ],
+    returns: ['address'],
+    mutability: 'view',
+  },
 
-  });
+  changeProxyAdmin: {
+    kind: 'external' as const,
+    args: [
+      { name: '_proxy', type: 'address payable' },
+      { name: '_newAdmin', type: 'address' },
+    ],
+    returns: [],
+  },
+
+  upgrade: {
+    kind: 'public' as const,
+    args: [
+      { name: '_proxy', type: 'address payable' },
+      { name: '_implementation', type: 'address' },
+    ],
+    returns: [],
+  },
+
+  upgradeAndCall: {
+    kind: 'external payable' as const,
+    args: [
+      { name: '_proxy', type: 'address payable' },
+      { name: '_implementation', type: 'address' },
+      { name: '_data', type: 'bytes memory' },
+    ],
+    returns: [],
+  },
+
+});

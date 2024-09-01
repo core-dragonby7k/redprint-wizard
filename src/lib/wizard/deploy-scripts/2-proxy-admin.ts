@@ -1,4 +1,4 @@
-import type { DeployContract, BaseFunction} from './contract';
+import type { DeployContract} from './contract';
 import { DeployBuilder } from "./contract";
 
 import type { SharedProxyAdminOptions, OpSec } from '../shared/2-option-proxy-admin';
