@@ -11,7 +11,6 @@
     const contractDefaults = protocolVersionsProxy.defaults;
     const deployDefaults = deployProtocolVersionsProxy.defaults;
   
-    //  to do : refactor redundancy
     export let opts: Required<KindedProtocolVersionsProxyOptions['ProtocolVersionsProxy'] > = {
       kind: 'ProtocolVersionsProxy',
       ...contractDefaults,

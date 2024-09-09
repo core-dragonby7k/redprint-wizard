@@ -31,7 +31,7 @@ export const defaults: Required<SharedProtocolVersionsProxyOptions> = {
   contractInfo: commonDefaults.contractInfo,
 
   //deploy
-  deployName: 'DeployProtocolVersions',
+  deployName: 'DeployProtocolVersionsProxyScript',
 
   deployInfo: commonDefaults.deployInfo,
 } as const;
