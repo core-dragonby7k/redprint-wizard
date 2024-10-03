@@ -8,7 +8,6 @@ import { printContract } from "./print";
 import { setInfo  } from "./set-info";
 
 
-
 import { defineFunctions } from '../utils/define-functions';
 
 function withDefaults(opts: SharedL1ERC721BridgeProxyOptions): Required<SharedL1ERC721BridgeProxyOptions> {
