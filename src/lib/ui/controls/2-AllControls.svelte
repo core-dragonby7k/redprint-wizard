@@ -4,14 +4,14 @@
     import HelpTooltip from '$lib/ui/controls/HelpTooltip.svelte';
     import InfoSection from '$lib/ui/controls/InfoSection.svelte';
   
-    import type { KindedAllStepTwoOptions } from '$lib/wizard/shared';
+    import type { KindedStepTwoAllOptions } from '$lib/wizard/shared';
   
     import { deployStepTwoAll } from '$lib/wizard/deploy-scripts';
   
     const deployStepTwoAllDefaults = deployStepTwoAll.defaults;
   
-    export let opts: Required<KindedAllStepTwoOptions['AllStepTwo'] > = {
-      kind: 'AllStepTwo',
+    export let opts: Required<KindedStepTwoAllOptions['StepTwoAll'] > = {
+      kind: 'StepTwoAll',
       ...deployStepTwoAllDefaults,
       deployInfo: {  securityContact: 'Consult full internal deploy script at https://github.com/Ratimon/redprint-forge', license: 'MIT'  },
     };

@@ -2,7 +2,7 @@ import type { DeployContract, BaseFunction} from './contract';
 import { DeployBuilder } from "./contract";
 
 import type {  SharedStepTwoAllOptions, Governance } from '../shared/2-option-all';
-import {  defaults } from '../shared/1-option-all';
+import {  defaults } from '../shared/2-option-all';
 
 import { defaults as infoDefaults } from "./set-info";
 
@@ -16,21 +16,18 @@ function withDeployDefaults(opts: SharedStepTwoAllOptions): Required<SharedStepT
   };
 }
 
-export function printDeployAllStepTwo(opts: SharedStepTwoAllOptions = defaults): string {
-  return printDeployContract(buildDeployAllStepTwo(opts));
+export function printDeployStepTwoAll(opts: SharedStepTwoAllOptions = defaults): string {
+  return printDeployContract(buildDeployStepTwoAll(opts));
 }
 
-export function buildDeployAllStepTwo(opts: SharedStepTwoAllOptions): DeployContract {
+export function buildDeployStepTwoAll(opts: SharedStepTwoAllOptions): DeployContract {
   const allOpts = withDeployDefaults(opts);
   const c = new DeployBuilder(allOpts.deployName);
   
   addBase(c);
   const fn : BaseFunction = getDeployFunction();
-  c.addFunctionCode(`deployerProcedue = getDeployer();
-        deployerProcedue.setAutoSave(true);`, fn);
   
-  setSafeDeployment(c, fn, allOpts.governance);
-
+  setGovernanceDeployment(c, fn, allOpts.governance);
   setSuperchainDeployment(c, fn);
 
   setInfo(c, allOpts.deployInfo);
@@ -45,23 +42,10 @@ function addBase(c: DeployBuilder) {
         path: '@redprint-forge-std/Script.sol',
     };
     c.addParent(Script, []);
-      
-    const IDeployer = {
-        name: 'IDeployer',
-        path: '@redprint-deploy/deployer/DeployScript.sol',
-    };
-    c.addModule(IDeployer);
-    const getDeployer = {
-      name: 'getDeployer',
-      path: '@redprint-deploy/deployer/DeployScript.sol',
-    };
-    c.addModule(getDeployer);
-
-    c.addVariable(`IDeployer deployerProcedue;`);
 
 }
 
-function setSafeDeployment(c: DeployBuilder, fn: BaseFunction, gov: Governance) {
+function setGovernanceDeployment(c: DeployBuilder, fn: BaseFunction, gov: Governance) {
 
     switch (gov) {
       case 'safe-multisig': {
@@ -96,65 +80,15 @@ function setSafeDeployment(c: DeployBuilder, fn: BaseFunction, gov: Governance) 
 
 function setSuperchainDeployment(c: DeployBuilder, fn: BaseFunction) {
 
-    const DeployAddressManagerScript = {
-        name: 'DeployAddressManagerScript',
-        path: '@script/201A_DeployAddressManagerScript.s.sol',
+    const SetupSuperchainScript = {
+        name: 'SetupSuperchainScript',
+        path: '@script/200_SetupSuperchain.s.sol',
     };
-    c.addModule(DeployAddressManagerScript);
+    c.addModule(SetupSuperchainScript);
 
-    const DeployAndSetupProxyAdminScript = {
-        name: 'DeployAndSetupProxyAdminScript',
-        path: '@script/201B_DeployAndSetupProxyAdminScript.s.sol',
-    };
-    c.addModule(DeployAndSetupProxyAdminScript);
 
-    const DeploySuperchainConfigProxyScript = {
-        name: 'DeploySuperchainConfigProxyScript',
-        path: '@script/202A_DeploySuperchainConfigProxyScript.s.sol',
-    };
-    c.addModule(DeploySuperchainConfigProxyScript);
-
-    const DeployAndInitializeSuperchainConfig = {
-        name: 'DeployAndInitializeSuperchainConfigScript',
-        path: '@script/202B_DeployAndInitializeSuperchainConfigScript.s.sol',
-    };
-    c.addModule(DeployAndInitializeSuperchainConfig);
-
-    const DeployProtocolVersionsProxyScript = {
-        name: 'DeployProtocolVersionsProxyScript',
-        path: '@script/203A_DeployProtocolVersionsProxyScript.s.sol',
-    };
-    c.addModule(DeployProtocolVersionsProxyScript);
-
-    const DeployAndInitializeProtocolVersionsScript = {
-        name: 'DeployAndInitializeProtocolVersionsScript',
-        path: '@script/203B_DeployAndInitializeProtocolVersionsScript.s.sol',
-    };
-    c.addModule(DeployAndInitializeProtocolVersionsScript);
-
-    c.addFunctionCode(`DeployAddressManagerScript addressManagerDeployments = new DeployAddressManagerScript();
-        DeployAndSetupProxyAdminScript proxyAdminDeployments = new DeployAndSetupProxyAdminScript();
-
-        DeploySuperchainConfigProxyScript superchainConfigProxyDeployments = new DeploySuperchainConfigProxyScript();
-        DeployAndInitializeSuperchainConfigScript superchainConfigDeployments = new DeployAndInitializeSuperchainConfigScript();
-
-        DeployProtocolVersionsProxyScript protocolVersionsProxyDeployments = new DeployProtocolVersionsProxyScript();
-        DeployAndInitializeProtocolVersionsScript protocolVersionsDeployments = new DeployAndInitializeProtocolVersionsScript();
-
-        // Deploy a new ProxyAdmin and AddressManager
-        addressManagerDeployments.deploy();
-        proxyAdminDeployments.deploy();
-        proxyAdminDeployments.initialize();
-
-        // Deploy the SuperchainConfigProxy
-        superchainConfigProxyDeployments.deploy();
-        superchainConfigDeployments.deploy();
-        superchainConfigDeployments.initialize();
-
-        // Deploy the ProtocolVersionsProxy
-        protocolVersionsProxyDeployments.deploy();
-        protocolVersionsDeployments.deploy();
-        protocolVersionsDeployments.initialize();`, fn);
+    c.addFunctionCode(`SetupSuperchainScript superchainSetups = new SetupSuperchainScript();
+        superchainSetups.run();`, fn);
 
 }
 
