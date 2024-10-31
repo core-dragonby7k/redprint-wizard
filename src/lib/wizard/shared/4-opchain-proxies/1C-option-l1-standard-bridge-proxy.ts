@@ -31,7 +31,7 @@ export const defaults: Required<SharedL1StandardBridgeProxyOptions> = {
   contractInfo: commonDefaults.contractInfo,
 
   //deploy
-  deployName: 'DeployL1StandardBridgeProxy',
+  deployName: 'DeployL1StandardBridgeProxyScript',
 
   deployInfo: commonDefaults.deployInfo,
 } as const;
