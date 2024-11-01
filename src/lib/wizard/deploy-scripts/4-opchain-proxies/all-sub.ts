@@ -34,8 +34,6 @@ export function buildDeployStepFourPointOneAllSub(opts: SharedStepFourPointOneAl
   
   setOpDeployment(c, fn);
 
-  setInfo(c, allOpts.deployInfo);
-
   c.addFunctionCode(`
         console.log("OptimismPortalProxy at: ", deployerProcedue.getAddress("OptimismPortalProxy"));
         console.log("SystemConfigProxy at: ", deployerProcedue.getAddress("SystemConfigProxy"));
@@ -47,6 +45,8 @@ export function buildDeployStepFourPointOneAllSub(opts: SharedStepFourPointOneAl
         console.log("DelayedWETHProxy at: ", deployerProcedue.getAddress("DelayedWETHProxy"));
         console.log("PermissionedDelayedWETHProxy at: ", deployerProcedue.getAddress("PermissionedDelayedWETHProxy"));
         console.log("AnchorStateRegistryProxy at: ", deployerProcedue.getAddress("AnchorStateRegistryProxy"));`, fn);
+
+  setInfo(c, allOpts.deployInfo);
 
   return c;
 }

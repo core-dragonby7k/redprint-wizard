@@ -57,25 +57,12 @@
 
 <section class="controls-section">
     <h1>Step 2</h1>
-    <span>AddressManager</span>
-    <span>ProxyAdmin</span>
-    <span>SuperchainConfigProxy</span>
-    <span>SuperchainConfig</span>
-    <span>ProtocolVersionsProxy</span>
-    <span>ProtocolVersions</span>
 </section>
 
 <section class="controls-section">
-    <h1>Step 4</h1>
-    <span>OptimismPortalProxy</span>
-    <span>SystemConfigProxy</span>
-    <span>L1StandardBridgeProxy</span>
-    <span>L1CrossDomainMessengerProxy</span>
-    <span>OptimismMintableERC20FactoryProxy</span>
-    <span>L1ERC721BridgeProxy</span>
-    <span>DisputeGameFactoryProxy</span>
-    <span>L2OutputOracleProxy</span>
-    <span>DelayedWETHProxy</span>
-    <span>PermissionedDelayedWETHProxy</span>
-    <span>AnchorStateRegistryProxy</span>
+  <h1>Step 3</h1>
+</section>
+
+<section class="controls-section">
+    <h1>Step 4.1</h1>
 </section>
