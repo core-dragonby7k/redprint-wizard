@@ -82,7 +82,6 @@ function addBase(c: DeployBuilder) {
 
   c.addVariable(`SystemConfig systemConfig;`);
 
-
   // deploy
   c.addFunctionCode(`DeployConfig cfg = deployer.getConfig();
 
