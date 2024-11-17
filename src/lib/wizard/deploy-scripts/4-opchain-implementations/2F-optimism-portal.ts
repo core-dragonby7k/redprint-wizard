@@ -83,7 +83,7 @@ function addBase(c: DeployBuilder) {
   c.addVariable(`OptimismPortal optimismPortal;`);
 
   // deploy
-  c.addFunctionCode(` DeployConfig cfg = deployer.getConfig();
+  c.addFunctionCode(`DeployConfig cfg = deployer.getConfig();
 
         bytes32 _salt = DeployScript.implSalt();
         DeployOptions memory options = DeployOptions({salt:_salt});
