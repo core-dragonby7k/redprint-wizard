@@ -84,6 +84,10 @@ function addBase(c: DeployBuilder) {
 
   // deploy
   c.addFunctionCode(`DeployConfig cfg = deployer.getConfig();
+        // Could also verify this inside DeployConfig but doing it here is a bit more reliable.
+        require(
+            uint32(cfg.respectedGameType()) == cfg.respectedGameType(), "Deploy: respectedGameType must fit into uint32"
+        );
 
         bytes32 _salt = DeployScript.implSalt();
         DeployOptions memory options = DeployOptions({salt:_salt});
