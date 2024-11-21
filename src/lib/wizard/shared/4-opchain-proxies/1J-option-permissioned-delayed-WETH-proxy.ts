@@ -31,7 +31,7 @@ export const defaults: Required<SharedPermissionedDelayedWETHProxyOptions> = {
   contractInfo: commonDefaults.contractInfo,
 
   //deploy
-  deployName: 'DeployPermissionedDelayedWETHProxy',
+  deployName: 'DeployPermissionedDelayedWETHProxyScript',
 
   deployInfo: commonDefaults.deployInfo,
 } as const;
